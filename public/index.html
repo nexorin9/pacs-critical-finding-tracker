@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>放射科影像危急值追踪看板</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <header>
+        <h1>放射科影像危急值追踪看板</h1>
+        <div class="header-controls">
+            <button id="exportPdfBtn" class="btn btn-export">导出 PDF</button>
+            <label>
+                <input type="checkbox" id="autoRefresh">
+                <span>自动刷新 (30s)</span>
+            </label>
+            <button id="refreshBtn" class="btn">手动刷新</button>
+        </div>
+    </header>
+
+    <main>
+        <!-- 摘要统计卡片 -->
+        <section class="stats-cards">
+            <div class="card card-total">
+                <h3>漏传总数</h3>
+                <p class="stat-value" id="totalCount">--</p>
+            </div>
+            <div class="card card-high">
+                <h3>高危 (&gt;30min)</h3>
+                <p class="stat-value" id="highCount">--</p>
+            </div>
+            <div class="card card-medium">
+                <h3>中危 (15-30min)</h3>
+                <p class="stat-value" id="mediumCount">--</p>
+            </div>
+            <div class="card card-low">
+                <h3>低危 (&lt;15min)</h3>
+                <p class="stat-value" id="lowCount">--</p>
+            </div>
+        </section>
+
+        <!-- 筛选器 -->
+        <section class="filters">
+            <div class="filter-group">
+                <label for="deptFilter">科室：</label>
+                <select id="deptFilter">
+                    <option value="">全部科室</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="riskFilter">风险等级：</label>
+                <select id="riskFilter">
+                    <option value="">全部等级</option>
+                    <option value="high">高危</option>
+                    <option value="medium">中危</option>
+                    <option value="low">低危</option>
+                </select>
+            </div>
+        </section>
+
+        <!-- 漏传清单表格 -->
+        <section class="table-section">
+            <h2>漏传清单</h2>
+            <table id="escalationTable">
+                <thead>
+                    <tr>
+                        <th>报告ID</th>
+                        <th>患者ID</th>
+                        <th>报告时间</th>
+                        <th>危急类型</th>
+                        <th>超时时长</th>
+                        <th>风险等级</th>
+                        <th>处理科室</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody id="escalationBody">
+                    <tr><td colspan="8" class="loading">加载中...</td></tr>
+                </tbody>
+            </table>
+            <div class="pagination" id="pagination"></div>
+        </section>
+
+        <!-- 时间趋势图 -->
+        <section class="chart-section">
+            <h2>漏传数量时间趋势（近30天）</h2>
+            <div class="chart-container">
+                <canvas id="trendChart"></canvas>
+            </div>
+        </section>
+
+        <!-- 科室分布饼图 -->
+        <section class="chart-section">
+            <h2>科室漏传分布</h2>
+            <div class="chart-container">
+                <canvas id="deptChart"></canvas>
+            </div>
+        </section>
+    </main>
+
+    <!-- 详情弹窗 -->
+    <div id="detailModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>漏传详情</h2>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

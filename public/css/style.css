@@ -1,0 +1,635 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Microsoft YaHei", sans-serif;
+    background: #f5f7fa;
+    color: #333;
+    line-height: 1.6;
+}
+
+header {
+    background: linear-gradient(135deg, #1a73e8, #0d47a1);
+    color: white;
+    padding: 20px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+header h1 {
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.header-controls {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.header-controls label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+}
+
+.btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background 0.2s;
+}
+
+.btn-primary {
+    background: #1565c0;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #0d47a1;
+}
+
+.btn-export {
+    background: #2e7d32;
+    color: white;
+}
+
+.btn-export:hover {
+    background: #1b5e20;
+}
+
+main {
+    padding: 20px 30px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* 统计卡片 */
+.stats-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.card {
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.card h3 {
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+.stat-value {
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.card-total .stat-value { color: #1a73e8; }
+.card-high .stat-value { color: #d32f2f; }
+.card-medium .stat-value { color: #f57c00; }
+.card-low .stat-value { color: #388e3c; }
+
+/* 筛选器 */
+.filters {
+    background: white;
+    border-radius: 8px;
+    padding: 15px 20px;
+    margin-bottom: 20px;
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.filter-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.filter-group label {
+    font-size: 14px;
+    color: #666;
+}
+
+.filter-group select {
+    padding: 6px 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+    min-width: 140px;
+}
+
+/* 表格 */
+.table-section {
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.table-section h2 {
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+    color: #333;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+thead {
+    background: #f8f9fa;
+}
+
+th, td {
+    padding: 12px 10px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+th {
+    font-weight: 600;
+    font-size: 13px;
+    color: #555;
+}
+
+tbody tr:hover {
+    background: #f8f9ff;
+}
+
+.risk-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.risk-high {
+    background: #ffebee;
+    color: #c62828;
+}
+
+.risk-medium {
+    background: #fff3e0;
+    color: #e65100;
+}
+
+.risk-low {
+    background: #e8f5e9;
+    color: #2e7d32;
+}
+
+.btn-detail {
+    padding: 4px 10px;
+    background: #e3f2fd;
+    color: #1565c0;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.btn-detail:hover {
+    background: #bbdefb;
+}
+
+.loading {
+    text-align: center;
+    color: #999;
+    padding: 40px !important;
+}
+
+/* 分页 */
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+.pagination button {
+    padding: 6px 12px;
+    border: 1px solid #ddd;
+    background: white;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.pagination button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.pagination button.active {
+    background: #1a73e8;
+    color: white;
+    border-color: #1a73e8;
+}
+
+.pagination span {
+    font-size: 14px;
+    color: #666;
+}
+
+/* 弹窗 */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    z-index: 1000;
+}
+
+.modal-content {
+    background: white;
+    margin: 5% auto;
+    padding: 25px;
+    border-radius: 8px;
+    max-width: 600px;
+    width: 90%;
+    max-height: 80vh;
+    overflow-y: auto;
+    position: relative;
+}
+
+.close {
+    position: absolute;
+    right: 15px;
+    top: 10px;
+    font-size: 28px;
+    cursor: pointer;
+    color: #999;
+}
+
+.close:hover {
+    color: #333;
+}
+
+#modalBody h3 {
+    font-size: 1rem;
+    margin: 15px 0 8px;
+    color: #1a73e8;
+}
+
+#modalBody p {
+    margin: 5px 0;
+    font-size: 14px;
+}
+
+.detail-row {
+    display: flex;
+    padding: 8px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.detail-label {
+    font-weight: 600;
+    width: 120px;
+    color: #555;
+}
+
+.detail-value {
+    flex: 1;
+}
+
+/* 图表区域 */
+.chart-section {
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    margin-bottom: 20px;
+}
+
+.chart-section h2 {
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+    color: #333;
+}
+
+.chart-container {
+    position: relative;
+    height: 250px;
+    width: 100%;
+}
+
+/* 响应式布局 - 平板 (768px 以下) */
+@media screen and (max-width: 768px) {
+    header {
+        padding: 15px 20px;
+    }
+
+    header h1 {
+        font-size: 1.2rem;
+        width: 100%;
+    }
+
+    .header-controls {
+        width: 100%;
+        justify-content: flex-start;
+    }
+
+    main {
+        padding: 15px 20px;
+    }
+
+    /* 统计卡片 - 2列网格 */
+    .stats-cards {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .card {
+        padding: 15px;
+    }
+
+    .stat-value {
+        font-size: 1.5rem;
+    }
+
+    /* 筛选器 - 垂直堆叠 */
+    .filters {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+
+    .filter-group {
+        width: 100%;
+    }
+
+    .filter-group select {
+        width: 100%;
+        min-width: unset;
+    }
+
+    /* 表格 - 水平滚动 */
+    .table-section {
+        padding: 15px;
+        overflow-x: auto;
+    }
+
+    table {
+        min-width: 700px;
+    }
+
+    th, td {
+        padding: 10px 8px;
+        font-size: 13px;
+    }
+
+    /* 图表 - 调整高度 */
+    .chart-container {
+        height: 200px;
+    }
+
+    /* 弹窗 - 全宽 */
+    .modal-content {
+        width: 95%;
+        margin: 10% auto;
+        padding: 20px;
+    }
+}
+
+/* 响应式布局 - 手机 (480px 以下) */
+@media screen and (max-width: 480px) {
+    header {
+        padding: 12px 15px;
+    }
+
+    header h1 {
+        font-size: 1rem;
+    }
+
+    .btn {
+        padding: 6px 12px;
+        font-size: 12px;
+    }
+
+    main {
+        padding: 12px 15px;
+    }
+
+    /* 统计卡片 - 单列堆叠 */
+    .stats-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .card {
+        padding: 12px;
+    }
+
+    .card h3 {
+        font-size: 0.8rem;
+    }
+
+    .stat-value {
+        font-size: 1.3rem;
+    }
+
+    /* 表格 */
+    .table-section {
+        padding: 12px;
+    }
+
+    table {
+        min-width: 600px;
+    }
+
+    th, td {
+        padding: 8px 6px;
+        font-size: 12px;
+    }
+
+    .risk-badge {
+        padding: 2px 8px;
+        font-size: 11px;
+    }
+
+    .btn-detail {
+        padding: 3px 8px;
+        font-size: 11px;
+    }
+
+    /* 图表 */
+    .chart-container {
+        height: 160px;
+    }
+
+    .chart-section h2 {
+        font-size: 1rem;
+    }
+
+    /* 分页 - 缩小按钮 */
+    .pagination button {
+        padding: 4px 8px;
+        font-size: 12px;
+    }
+
+    .pagination span {
+        font-size: 12px;
+    }
+
+    /* 弹窗 */
+    .modal-content {
+        width: 98%;
+        margin: 5% auto;
+        padding: 15px;
+    }
+
+    .detail-label {
+        width: 90px;
+        font-size: 13px;
+    }
+
+    .detail-value {
+        font-size: 13px;
+    }
+}
+
+/* PDF 导出 - 打印样式优化 */
+@media print {
+    /* 隐藏不需要打印的元素 */
+    .header-controls,
+    .filters,
+    .btn,
+    #autoRefresh,
+    #refreshBtn,
+    #exportPdfBtn,
+    .pagination,
+    .btn-detail {
+        display: none !important;
+    }
+
+    /* 重置背景和颜色，节省墨水 */
+    body {
+        background: white;
+        color: black;
+        font-size: 12px;
+    }
+
+    header {
+        background: white;
+        color: black;
+        border-bottom: 2px solid black;
+        padding: 10px 0;
+    }
+
+    header h1 {
+        font-size: 1.2rem;
+        color: black;
+    }
+
+    main {
+        padding: 10px 0;
+        max-width: 100%;
+    }
+
+    .card {
+        box-shadow: none;
+        border: 1px solid #ccc;
+        break-inside: avoid;
+    }
+
+    .stat-value {
+        font-size: 1.5rem;
+    }
+
+    .table-section,
+    .chart-section {
+        box-shadow: none;
+        border: 1px solid #ccc;
+        break-inside: avoid;
+        margin-bottom: 15px;
+        padding: 15px;
+    }
+
+    table {
+        font-size: 11px;
+    }
+
+    th, td {
+        padding: 6px 4px;
+        border: 1px solid #ccc;
+    }
+
+    thead {
+        background: #eee !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    tbody tr:nth-child(even) {
+        background: #f9f9f9;
+    }
+
+    .risk-badge {
+        border: 1px solid currentColor;
+        font-weight: bold;
+    }
+
+    .risk-high {
+        color: #c62828;
+        background: #ffebee !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .risk-medium {
+        color: #e65100;
+        background: #fff3e0 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .risk-low {
+        color: #2e7d32;
+        background: #e8f5e9 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .chart-container {
+        height: 200px;
+        break-inside: avoid;
+    }
+
+    .modal {
+        display: none !important;
+    }
+
+    /* 每页底部留白 */
+    @page {
+        margin: 15mm;
+        size: A4 landscape;
+    }
+
+    /* 确保标题在每页顶部 */
+    h2 {
+        margin-top: 0;
+        page-break-after: avoid;
+    }
+}
